@@ -46,10 +46,14 @@ class RoleAccessTest extends TestCase
     public function test_dokter_can_only_access_pemeriksaan(): void
     {
         $dokterUser = $this->userWithRole('Dokter', 'dokter_role');
-        Doctor::factory()->create(['user_id' => $dokterUser->user_id]);
+        $doctor = Doctor::factory()->create(['user_id' => $dokterUser->user_id]);
+        $visit = Visit::factory()->create([
+            'doctor_id' => $doctor->doctor_id,
+            'visit_status' => Visit::MENUNGGU_PEMERIKSAAN,
+        ]);
         $this->actingAs($dokterUser);
 
-        $this->get(route('pemeriksaan.index'))->assertOk();
+        $this->get(route('pemeriksaan.index'))->assertOk()->assertSee($visit->visit_number);
 
         $this->get(route('master.obat.index'))->assertForbidden();
         $this->get(route('pendaftaran.index'))->assertForbidden();

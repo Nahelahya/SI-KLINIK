@@ -104,8 +104,13 @@ class Visit extends Model
 
     public function isEditable(): bool
     {
-        return in_array($this->visit_status, [self::MENUNGGU_PEMERIKSAAN, self::MENUNGGU_PEMBAYARAN], true)
-            && $this->transaction === null;
+        if (! in_array($this->visit_status, [self::MENUNGGU_PEMERIKSAAN, self::MENUNGGU_PEMBAYARAN], true)) {
+            return false;
+        }
+
+        return $this->relationLoaded('transaction')
+            ? $this->transaction === null
+            : ! $this->transaction()->exists();
     }
 
     /**

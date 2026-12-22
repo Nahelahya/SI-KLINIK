@@ -24,7 +24,7 @@ class ExaminationController extends Controller
 
         $doctorId = auth()->user()->hasRole(Role::DOKTER) ? auth()->user()->doctor?->doctor_id : null;
 
-        $visits = Visit::with(['patient', 'doctor', 'service', 'examination', 'prescription'])
+        $visits = Visit::with(['patient', 'doctor', 'service', 'examination', 'prescription', 'transaction'])
             ->when($doctorId !== null, fn ($query) => $query->where('doctor_id', $doctorId))
             ->when($status !== '', fn ($query) => $query->where('visit_status', $status))
             ->when($date !== '', fn ($query) => $query->whereDate('visit_date', $date))
