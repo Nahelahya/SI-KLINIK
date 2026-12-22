@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "host-spawn",
+            "args": [
+                "--no-pty",
+                "php",
+                "artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
