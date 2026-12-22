@@ -79,9 +79,11 @@ class DoctorController extends Controller
 
             $userData = [
                 'name' => $data['doctor_name'],
-                'username' => $data['username'],
                 'status' => $data['status'],
             ];
+            if (isset($data['username'])) {
+                $userData['username'] = $data['username'];
+            }
             if (! empty($data['password'])) {
                 $userData['password'] = $data['password'];
             }
